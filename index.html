@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 · little days</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Quicksand:wght@300;400;500;600;700&family=Caveat:wght@500;600&display=swap">
+<style>
+:root{
+  --cream:#FAF4E8;
+  --paper:#FFFCF5;
+  --line:#E7D8BF;
+  --line-soft:#F1E6D4;
+  --ink:#6B5747;
+  --soft:#A18D77;
+  --accent:#C0A17C;
+  --pink:#E3B7AF;
+  --pink-deep:#CE8F86;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:'Quicksand','Trebuchet MS','Segoe UI',system-ui,sans-serif;
+  font-size:14.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(150,128,98,.08) 1px,transparent 1px);
+  background-size:16px 16px;opacity:.55;
+}
+.cover,.tabs,main,footer{position:relative;z-index:1}
+button{font-family:inherit}
+
+/* ===== cover ===== */
+.cover{max-width:1040px;margin:26px auto 0;padding:0 20px}
+.cover-card{
+  position:relative;overflow:hidden;border-radius:30px;border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 50% 0%,#F9F0DF 0%,#F4E6CF 60%,#F1E1C8 100%);
+  padding:62px 24px 44px;text-align:center;
+  box-shadow:0 24px 50px -40px rgba(110,85,55,.65);
+}
+.cover-card::after{
+  content:"";position:absolute;inset:14px;border:1px dashed rgba(165,140,105,.38);
+  border-radius:22px;pointer-events:none;
+}
+.cover-ring{
+  position:absolute;left:50%;top:47%;width:min(330px,62vw);height:min(330px,62vw);
+  transform:translate(-50%,-50%);border:1px solid rgba(175,148,112,.35);
+  border-radius:50%;pointer-events:none;
+}
+.cover-year{
+  position:relative;display:block;font-size:clamp(72px,16vw,126px);font-weight:300;
+  letter-spacing:.03em;line-height:.9;color:#8A6A4B;outline:none;border-radius:10px;
+}
+.cover-title{
+  position:relative;display:block;font-family:'Caveat','Bradley Hand',cursive;
+  font-size:clamp(44px,7.2vw,64px);font-weight:600;letter-spacing:.01em;
+  color:#6E5237;margin-top:10px;line-height:1;outline:none;border-radius:8px;
+}
+.cover-name{
+  position:relative;display:block;margin-top:22px;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:#A98F71;
+}
+.cover-name .name{
+  display:inline-block;border-bottom:1px solid rgba(169,143,113,.55);
+  letter-spacing:.08em;text-transform:none;font-size:12.5px;color:#7A5F45;
+  padding:0 6px 1px;outline:none;font-weight:600;
+}
+.cup{position:absolute;right:32px;bottom:22px;width:54px;height:54px;color:#B99A73;opacity:.5;pointer-events:none}
+.cover-year:focus,.cover-title:focus,.name:focus{background:rgba(255,252,245,.55)}
+
+/* ===== tabs ===== */
+.tabs{
+  position:sticky;top:0;z-index:30;display:flex;gap:4px;justify-content:center;
+  flex-wrap:wrap;padding:12px 16px;margin-top:18px;
+  background:rgba(250,244,232,.9);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.tab{
+  padding:7px 15px;border-radius:999px;text-decoration:none;color:#A18D77;
+  font-size:12px;font-weight:600;letter-spacing:.04em;transition:.2s;white-space:nowrap;
+}
+.tab:hover{background:#FFFCF5;color:var(--ink)}
+.tab.active{background:#6B5747;color:#FFF7EA}
+
+/* ===== layout ===== */
+main{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:46px 0 4px;scroll-margin-top:58px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 4px 14px}
+h2{
+  font-family:'Caveat','Bradley Hand',cursive;font-size:32px;font-weight:600;
+  color:#5E4A3A;margin:0;display:flex;align-items:baseline;gap:9px;line-height:1;
+}
+h2 .en{display:inline-block}
+.count{margin-left:auto;font-size:11px;color:#B3A08A;letter-spacing:.08em;white-space:nowrap}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:20px 22px;box-shadow:0 8px 24px -22px rgba(110,88,62,.7);
+}
+
+/* ===== daily ===== */
+.daily-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.date-nav{display:flex;align-items:center;gap:10px}
+.date-box{display:flex;flex-direction:column;gap:3px;min-width:0}
+.day-label{
+  font-family:'Caveat','Bradley Hand',cursive;font-size:25px;line-height:1;
+  color:#6B4F3A;white-space:nowrap;
+}
+.date-input{
+  border:none;background:transparent;padding:0;font:inherit;font-size:11.5px;
+  color:#B3A08A;width:auto;max-width:160px;color-scheme:light;outline:none;cursor:pointer;
+}
+.date-input:focus{color:var(--ink)}
+.daily-tools{display:flex;gap:6px;flex-wrap:wrap;padding-top:6px}
+.icon-btn{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#FFFCF5;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;transition:.2s;flex:0 0 auto;
+}
+.icon-btn:hover{background:#F4E7D2}
+.mini-btn{
+  border:1px solid var(--line);background:#FFFDF7;color:#95826C;font:inherit;
+  font-size:11.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+  cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.mini-btn:hover{background:#F6EAD7;color:#6B5747}
+.link{
+  border:none;background:none;font:inherit;font-size:11.5px;color:#A18D77;
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:#DCC9AC;padding:0;
+}
+.link:hover{color:#6B5747}
+.progress-row{display:flex;align-items:center;gap:12px;margin:18px 0 2px}
+.bar{flex:1;height:6px;border-radius:99px;background:#EFE2CC;overflow:hidden;min-width:80px}
+.bar>i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#D9BB92,#E3B7AF);transition:width .35s ease;
+}
+.progress-text{font-size:11px;color:#B3A08A;white-space:nowrap}
+.task-list{margin-top:4px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line-soft)}
+.task:last-child{border-bottom:none}
+.task-check{
+  width:18px;height:18px;border-radius:4px;border:1.4px solid #D6BF9D;
+  background:#FFFDF7;color:transparent;display:grid;place-items:center;
+  cursor:pointer;flex:0 0 auto;margin-top:3px;padding:0;transition:.18s;
+}
+.task-check:hover{background:#F7EBD8}
+.task.done .task-check{background:var(--pink);border-color:var(--pink-deep);color:#fff}
+.task-text{
+  flex:1;min-width:0;font-size:14px;outline:none;border-radius:6px;
+  padding:1px 5px;margin-left:-5px;word-break:break-word;
+}
+.task-text:focus{background:#FCF4E5}
+.task.done .task-text{color:#BCA78E;text-decoration:line-through}
+.del{
+  flex:0 0 auto;border:none;background:none;color:#C9B69E;font-size:16px;line-height:1;
+  cursor:pointer;padding:2px 5px;border-radius:6px;opacity:.35;transition:.15s;
+}
+.del:hover{opacity:1;color:#B4796F;background:#FBEDE9}
+.add-row{display:flex;gap:8px;margin-top:16px}
+.add-row input{
+  flex:1;min-width:0;border:1px solid var(--line);background:#FFFDF7;border-radius:12px;
+  padding:10px 14px;font:inherit;font-size:13px;outline:none;color:var(--ink);transition:.2s;
+}
+.add-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(192,161,124,.13)}
+.add-btn{
+  border:none;background:#6B5747;color:#FFF7EA;border-radius:12px;padding:0 16px;
+  font:inherit;font-weight:600;font-size:12.5px;cursor:pointer;transition:.2s;
+}
+.add-btn:hover{background:#5B4838}
+.empty{font-size:12px;color:#BCA98F;font-style:italic;padding:12px 2px;margin:0}
+
+/* ===== bingo ===== */
+.bingo-board{
+  border:1px solid #DFCDB2;border-radius:16px;overflow:hidden;background:#FFFDF8;
+}
+.bingo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bcell{
+  position:relative;min-height:104px;padding:26px 9px 12px;display:flex;
+  align-items:center;justify-content:center;text-align:center;
+  border-right:1px solid #EADCC6;border-bottom:1px solid #EADCC6;transition:background .25s;
+}
+.bcell:nth-child(5n){border-right:none}
+.bcell:nth-last-child(-n+5){border-bottom:none}
+.bcell.on{background:#FBF0E1}
+.bmark{
+  position:absolute;top:7px;left:7px;width:16px;height:16px;border:1px solid #DCC9AC;
+  border-radius:3px;background:transparent;cursor:pointer;padding:0;
+  display:grid;place-items:center;color:#B0675E;transition:.18s;
+}
+.bmark svg{opacity:0;transition:.15s}
+.bcell.on .bmark{border-color:#CA8B82;background:#F8DFDA}
+.bcell.on .bmark svg{opacity:1}
+.btext{
+  font-size:12px;line-height:1.5;color:#947F68;outline:none;border-radius:5px;
+  padding:1px 2px;max-width:100%;word-break:break-word;
+}
+.btext:focus{background:rgba(255,252,245,.85)}
+.bcell.on .btext{color:#7A5A3F}
+.bingo-foot{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;padding:0 2px}
+.bingo-foot .bar{flex:1}
+.pop{animation:pop .38s ease}
+@keyframes pop{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+
+/* ===== list ===== */
+.list-card{padding:8px 20px 14px}
+.list-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.check-item{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line-soft)}
+.tick{
+  width:17px;height:17px;border-radius:4px;border:1.4px solid #D6BF9D;background:#FFFDF7;
+  color:transparent;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;
+  padding:0;transition:.18s;
+}
+.tick:hover{background:#F7EBD8}
+.check-item.done .tick{background:var(--pink);border-color:var(--pink-deep);color:#fff}
+.item-text{flex:1;min-width:0;font-size:13.5px;outline:none;border-radius:5px;padding:1px 4px}
+.item-text:focus{background:#FCF4E5}
+.check-item.done .item-text{color:#BCA78E;text-decoration:line-through}
+
+/* ===== media ===== */
+.seg{
+  display:inline-flex;background:#F6EAD7;border:1px solid var(--line);
+  border-radius:999px;padding:3px;margin:0 0 6px;
+}
+.seg-btn{
+  border:none;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#A18D77;
+  padding:6px 16px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.seg-btn.active{background:#FFFCF5;color:#6B5747;box-shadow:0 1px 3px rgba(120,95,65,.15)}
+.table-wrap{overflow-x:auto;border-radius:10px;margin-top:6px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th{
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0916C;
+  font-weight:700;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+td{padding:4px 10px;border-bottom:1px dashed var(--line-soft);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.cell-edit{
+  display:block;min-height:24px;outline:none;border-radius:5px;
+  font-size:13px;line-height:1.5;padding:1px 3px;margin-left:-3px;
+}
+.cell-edit:focus{background:#FCF4E5}
+.cell-edit:empty::before{content:attr(data-ph);color:#CBBCA6;font-size:12px}
+.rating{display:inline-flex;gap:1px;align-items:center}
+.rate{
+  border:none;background:none;padding:2px;line-height:0;color:#E4D3B9;cursor:pointer;transition:.15s;
+}
+.rate:hover{transform:scale(1.12)}
+.rate.on{color:#CE8F86}
+.cell-del{width:32px;text-align:right}
+.table-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+
+/* ===== games ===== */
+.game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+  background:linear-gradient(165deg,#FFFDF8,#FAF2E2);
+}
+.stat-label{
+  display:block;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:#B0916C;font-weight:700;
+}
+.stat-val{
+  display:block;margin-top:5px;font-family:'Caveat','Bradley Hand',cursive;
+  font-size:22px;line-height:1.2;color:#6B4F3A;outline:none;min-height:27px;border-radius:5px;
+}
+.stat-val:focus{background:#FCF3E4}
+.stat-val:empty::before{
+  content:attr(data-ph);font-family:'Quicksand',sans-serif;font-size:12px;color:#C7B69E;
+}
+.game-note{margin:14px 2px 0;font-size:12px;color:#B3A08A}
+.edit-line{
+  display:inline-block;min-width:120px;border-bottom:1px dashed var(--accent);
+  outline:none;color:#7A5F45;padding:0 3px;
+}
+
+/* ===== bored ===== */
+.pick-stage{
+  position:relative;border:1px dashed #E2D2B8;border-radius:18px;
+  background:radial-gradient(circle at 50% 0%,#FBF1DE,#F8EDDC);
+  padding:26px 20px 22px;text-align:center;margin-bottom:18px;
+}
+.pick-label{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#B0916C;font-weight:700;display:block}
+#pickResult{
+  display:block;font-family:'Caveat','Bradley Hand',cursive;
+  font-size:clamp(28px,4.6vw,38px);color:#63503F;line-height:1.25;margin:6px 0 16px;min-height:42px;
+}
+.primary-btn{
+  border:none;background:#6B5747;color:#FFF7EA;border-radius:999px;padding:9px 22px;
+  font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.2s;
+}
+.primary-btn:hover{background:#5B4838}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:2px;background:#FFFDF7;border:1px solid var(--line);
+  border-radius:999px;padding:5px 5px 5px 13px;font-size:12.5px;
+}
+.chip-text{outline:none;border-radius:4px;padding:0 2px}
+.chip-text:focus{background:#FCF4E5}
+.chip .del{font-size:13px;padding:1px 4px}
+
+/* ===== misc ===== */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+  background:#6B5747;color:#FFF7EA;font-size:12px;padding:9px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.28s;z-index:60;max-width:86vw;text-align:center;
+}
+.shturl.cc/{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;padding:34px 20px 52px;font-size:11px;color:#B3A08A}
+.foot-actions{display:flex;gap:16px;justify-content:center;margin-bottom:12px}
+.foot-note{margin:0;letter-spacing:.06em}
+
+@media(max-width:820px){
+  .game-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .list-grid{grid-template-columns:1fr}
+  .tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:10px 14px}
+  .tab{flex:0 0 auto}
+  section{scroll-margin-top:52px}
+  .card{padding:18px 16px}
+  .cover{padding:0 14px}
+  .cover-card{padding:48px 18px 36px}
+}
+@media(max-width:520px){
+  .bcell{min-height:82px;padding:22px 4px 8px}
+  .btext{font-size:10.5px;line-height:1.4}
+  .bmark{top:4px;left:4px;width:14px;height:14px}
+  .bmark svg{width:9px;height:9px}
+  .day-label{font-size:21px}
+  .cup{width:40px;height:40px;right:18px;bottom:14px}
+  th,td{padding-left:6px;padding-right:6px}
+}
+@media print{
+  body::before{display:none}
+  .tabs,.daily-tools,.add-row,.foot-actions,.del,.bmark,.icon-btn,.primary-btn{display:none!important}
+  body{background:#fff}
+  .card,.cover-card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-card">
+    <span class="cover-ring"></span>
+    <span class="cover-year" id="yearText">2027</span>
+    <span class="cover-title" id="titleText">little days</span>
+    <span class="cover-name">for <span class="name" id="nameText">me</span></span>
+    <svg class="cup" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M18 34h40v12a14 14 0 0 1-14 14H32a14 14 0 0 1-14-14z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M58 38h5a6 6 0 0 1 0 12h-5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M31 26c0-4 4-4 4-7M41 26c0-4 4-4 4-7M51 26c0-4 4-4 4-7" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <a class="tab active" href="#today">today</a>
+  <a class="tab" href="#bingo">bingo</a>
+  <a class="tab" href="#list">bucket list</a>
+  <a class="tab" href="#media">books</a>
+  <a class="tab" href="#games">games</a>
+  <a class="tab" href="#bored">bored?</a>
+</nav>
+
+<main>
+
+  <!-- today -->
+  <section id="today">
+    <div class="sec-head">
+      <h2><span class="en">today</span></h2>
+      <span class="count" id="taskProgressText"></span>
+    </div>
+    <div class="card">
+      <div class="daily-top">
+        <div class="date-nav">
+          <button class="icon-btn" id="prevDay" type="button" aria-label="previous day">‹</button>
+          <div class="date-box">
+            <span class="day-label" id="dayLabel">today</span>
+            <input class="date-input" type="date" id="datePicker" aria-label="choose date">
+          </div>
+          <button class="icon-btn" id="nextDay" type="button" aria-label="next day">›</button>
+        </div>
+        <div class="daily-tools">
+          <button class="mini-btn" id="todayBtn" type="button">today</button>
+          <button class="mini-btn" id="carryBtn" type="button">carry over</button>
+          <button class="mini-btn" id="clearDone" type="button">clear ✓</button>
+        </div>
+      </div>
+      <div class="progress-row">
+        <div class="bar"><i id="taskBar"></i></div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+      <form class="add-row" id="addTaskForm">
+        <input type="text" id="taskInput" placeholder="add a to-do…" autocomplete="off" maxlength="160">
+        <button class="add-btn" type="submit">+ add</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- bingo -->
+  <section id="bingo">
+    <div class="sec-head">
+      <h2><span class="en">bingo</span></h2>
+      <span class="count" id="bingoNote">0 / 25</span>
+    </div>
+    <div class="bingo-board">
+      <div class="bingo-grid" id="bingoGrid"></div>
+    </div>
+    <div class="bingo-foot">
+      <div class="bar"><i id="bingoBar"></i></div>
+      <button class="link" id="resetBingo" type="button">reset</button>
+    </div>
+  </section>
+
+  <!-- list -->
+  <section id="list">
+    <div class="sec-head">
+      <h2><span class="en" id="listTitle">bucket list</span></h2>
+      <span class="count" id="listNote">0 / 0</span>
+    </div>
+    <div class="card list-card">
+      <div class="list-grid" id="listItems"></div>
+      <form class="add-row" id="listForm">
+        <input type="text" id="listInput" placeholder="something small to look forward to…" autocomplete="off" maxlength="120">
+        <button class="add-btn" type="submit">+ add</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- media -->
+  <section id="media">
+    <div class="sec-head">
+      <h2><span class="en">books &amp; screens</span></h2>
+      <span class="count" id="mediaNote"></span>
+    </div>
+    <div class="card">
+      <div class="seg" role="tablist">
+        <button class="seg-btn active" id="segBooks" type="button">books</button>
+        <button class="seg-btn" id="segScreens" type="button">screens</button>
+      </div>
+
+      <div id="viewBooks">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>title</th><th>author / genre</th><th>finished</th><th>rating</th><th></th></tr></thead>
+            <tbody id="booksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="viewScreens" hidden>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>title</th><th>type / genre</th><th>watched</th><th>rating</th><th></th></tr></thead>
+            <tbody id="screensBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-foot">
+        <button class="mini-btn" id="addMedia" type="button">+ add</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- games -->
+  <section id="games">
+    <div class="sec-head">
+      <h2><span class="en">games</span></h2>
+    </div>
+    <div class="card">
+      <div class="game-grid">
+        <div class="stat"><span class="stat-label">survivor</span><span class="stat-val" data-idv="survivor" data-ph="main"></span></div>
+        <div class="stat"><span class="stat-label">hunter</span><span class="stat-val" data-idv="hunter" data-ph="main"></span></div>
+        <div class="stat"><span class="stat-label">rank</span><span class="stat-val" data-idv="rank" data-ph="now"></span></div>
+        <div class="stat"><span class="stat-label">goal</span><span class="stat-val" data-idv="goal" data-ph="this season"></span></div>
+      </div>
+      <p class="game-note">also playing: <span class="edit-line" data-idv="other" data-ph="fill in"></span></p>
+    </div>
+  </section>
+
+  <!-- bored -->
+  <section id="bored">
+    <div class="sec-head">
+      <h2><span class="en">bored?</span></h2>
+    </div>
+    <div class="card">
+      <div class="pick-stage">
+        <span class="pick-label">try</span>
+        <span id="pickResult">something small</span>
+        <button class="primary-btn" id="pickBtn" type="button">pick one</button>
+      </div>
+      <div class="chip-wrap" id="boredChips"></div>
+      <form class="add-row" id="boredForm">
+        <input type="text" id="boredInput" placeholder="add an idea…" autocomplete="off" maxlength="80">
+        <button class="add-btn" type="submit">+ add</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-actions">
+    <button class="link" id="exportBtn" type="button">export</button>
+    <button class="link" id="importBtn" type="button">import</button>
+    <button class="link" id="resetBtn" type="button">reset</button>
+  </div>
+  <p class="foot-note">2027 · autosaved · click any text to edit</p>
+</footer>
+
+<input type="file" id="importInput" accept="application/json,.json" hidden>
+<div class="toast" id="toast"></div>
